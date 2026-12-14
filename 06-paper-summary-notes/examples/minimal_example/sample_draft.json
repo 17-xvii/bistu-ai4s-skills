@@ -1,0 +1,361 @@
+{
+  "case_id": "illustrative-example-r10-001",
+  "status_override": null,
+  "papers": [
+    {
+      "source_id": "S1",
+      "title": "[ILLUSTRATIVE EXAMPLE ONLY] Strain-Aware Graph Neural Networks for Sub-Ambient Thermal Conductivity Screening",
+      "section_summaries": [
+        {
+          "section_id": "S1-SEC01",
+          "section_title": "Abstract",
+          "section_order": 1,
+          "argument_role": "opening",
+          "transition_from_prev": null,
+          "purpose": "Summarize the motivation, SA-GNN approach, dataset scale, and headline test performance.",
+          "key_points": [
+            "Introduces SA-GNN trained on 1,240 equilibrium and biaxially strained structures to predict room-temperature κL.",
+            "Reaches MAE of 0.34 W m−1 K−1 on 248 held-out structures with 4.2 × 10^3 fold speedup over DFPT."
+          ],
+          "evidence": [
+            {
+              "source_id": "S1",
+              "paragraph_id": "S1-P001",
+              "quote": "Across a held-out test set of 248 structures, SA-GNN achieves a mean absolute error (MAE) of 0.34 W m−1 K−1",
+              "page_number": null
+            }
+          ]
+        },
+        {
+          "section_id": "S1-SEC02",
+          "section_title": "1. Introduction",
+          "section_order": 2,
+          "argument_role": "problem",
+          "transition_from_prev": "Expands on the computational bottleneck summarized in the Abstract and isolates why existing unstrained crystal graph models fail under biaxial strain.",
+          "purpose": "Define the thermoelectric screening target (κL ≤ 1.5 W m−1 K−1) and pose the central research question on explicit strain-tensor encoding.",
+          "key_points": [
+            "Third-order force constant calculations scale poorly with unit-cell size during thermoelectric screening.",
+            "Investigates whether explicit local bond-length strain tensors improve κL prediction under epitaxial biaxial strain."
+          ],
+          "evidence": [
+            {
+              "source_id": "S1",
+              "paragraph_id": "S1-P003",
+              "quote": "This study investigates whether explicitly encoding local bond-length strain tensors improves κL prediction accuracy without sacrificing computational efficiency.",
+              "page_number": null
+            }
+          ]
+        },
+        {
+          "section_id": "S1-SEC03",
+          "section_title": "2. Dataset and Methods",
+          "section_order": 3,
+          "argument_role": "method",
+          "transition_from_prev": "Operationalizes the research question from Section 1 by specifying the strained chalcogenide dataset, leakage-free split, SA-GNN design, and explicit validity preconditions.",
+          "purpose": "Detail the 1,240-structure dataset, composition-grouped split, directional bond-strain edge features, and three validity preconditions.",
+          "key_points": [
+            "1,240 ternary layered chalcogenide configurations across 310 compositions at 0%, ±1%, and ±2% biaxial strain with PBEsol.",
+            "Composition-grouped 80/20 split yields 248 test structures; SA-GNN trains 300 epochs with Huber loss.",
+            "Predictive gains require dynamical stability, |ε| ≤ 2%, and 300 K three-phonon-dominated regime."
+          ],
+          "evidence": [
+            {
+              "source_id": "S1",
+              "paragraph_id": "S1-P004",
+              "quote": "Our dataset comprises 1,240 ternary layered chalcogenide configurations spanning 310 distinct compositions, each evaluated at 0%, ±1%, and ±2% biaxial strain",
+              "page_number": null
+            },
+            {
+              "source_id": "S1",
+              "paragraph_id": "S1-P005",
+              "quote": "these predictive gains hold strictly under three preconditions: (i) dynamically stable phases with no imaginary phonon modes, (ii) biaxial strain magnitude within |ε| ≤ 2%, and (iii) temperatures restricted to 300 K",
+              "page_number": null
+            }
+          ]
+        },
+        {
+          "section_id": "S1-SEC04",
+          "section_title": "3. Results and Discussion",
+          "section_order": 4,
+          "argument_role": "evidence",
+          "transition_from_prev": "Evaluates the SA-GNN protocol defined in Section 2 on held-out in-distribution structures and probes failure beyond the ±2% precondition.",
+          "purpose": "Quantify error reduction versus an unstrained baseline and verify degradation outside the stated strain boundary.",
+          "key_points": [
+            "Reduces test MAE from 0.61 to 0.34 W m−1 K−1 (44.3% reduction) on 248 held-out structures.",
+            "Extrapolation to ±4% strain degrades MAE to 1.18 W m−1 K−1, validating the |ε| ≤ 2% boundary."
+          ],
+          "evidence": [
+            {
+              "source_id": "S1",
+              "paragraph_id": "S1-P006",
+              "quote": "SA-GNN lowers test MAE to 0.34 W m−1 K−1 compared with 0.61 W m−1 K−1 for an unstrained crystal graph baseline (44.3% error reduction).",
+              "page_number": null
+            },
+            {
+              "source_id": "S1",
+              "paragraph_id": "S1-P007",
+              "quote": "Out-of-distribution tests at ±4% strain reveal a sharp accuracy drop (MAE rises to 1.18 W m−1 K−1)",
+              "page_number": null
+            }
+          ]
+        },
+        {
+          "section_id": "S1-SEC05",
+          "section_title": "4. Conclusion and Limitations",
+          "section_order": 5,
+          "argument_role": "limitation",
+          "transition_from_prev": "Synthesizes the in-distribution gains and ±4% failure mode from Section 3 into scoped applicability and unreported physical/experimental gaps.",
+          "purpose": "State scoped conclusion for 300 K screening within ±2% strain and enumerate key omitted effects and reference limitations.",
+          "key_points": [
+            "Reliable screening applies inside the ±2% dynamically stable room-temperature regime.",
+            "Does not report electronic thermal conductivity, omits four-phonon scattering above 600 K, and lacks experimental benchmark measurements."
+          ],
+          "evidence": [
+            {
+              "source_id": "S1",
+              "paragraph_id": "S1-P008",
+              "quote": "the study does not report electronic thermal conductivity contributions, omits four-phonon scattering relevant above 600 K, and relies on DFT-computed reference values rather than experimental measurements.",
+              "page_number": null
+            }
+          ]
+        }
+      ],
+      "paper_card": {
+        "research_question": {
+          "status": "reported",
+          "summary": "Whether explicitly encoding local bond-length strain tensors in a crystal graph network improves room-temperature lattice thermal conductivity (κL) prediction under biaxial strain without losing screening efficiency.",
+          "verification_tier": "machine_verifiable",
+          "evidence": [
+            {
+              "source_id": "S1",
+              "paragraph_id": "S1-P003",
+              "quote": "This study investigates whether explicitly encoding local bond-length strain tensors improves κL prediction accuracy without sacrificing computational efficiency.",
+              "page_number": null
+            }
+          ]
+        },
+        "data_and_samples": {
+          "status": "reported",
+          "summary": "1,240 ternary layered chalcogenide configurations across 310 compositions at 0%, ±1%, and ±2% biaxial strain computed with PBEsol; composition-grouped 80/20 split (248 test structures).",
+          "verification_tier": "machine_verifiable",
+          "evidence": [
+            {
+              "source_id": "S1",
+              "paragraph_id": "S1-P004",
+              "quote": "We partition data by composition (80% training, 20% test, yielding 248 test structures) to prevent compositional leakage.",
+              "page_number": null
+            }
+          ]
+        },
+        "methods_and_preconditions": {
+          "status": "reported",
+          "summary": "Strain-Aware Graph Neural Network (SA-GNN) augmenting edge message passing with directional bond-strain invariants, trained 300 epochs with Huber loss.",
+          "method": "SA-GNN with directional bond-strain edge invariants trained for 300 epochs using Huber loss on PBEsol DFT reference values.",
+          "preconditions": [
+            "Dynamically stable crystal phases with no imaginary phonon modes",
+            "Biaxial strain magnitude restricted to |ε| ≤ 2%",
+            "Temperature restricted to 300 K where three-phonon scattering dominates"
+          ],
+          "verification_tier": "machine_verifiable",
+          "evidence": [
+            {
+              "source_id": "S1",
+              "paragraph_id": "S1-P005",
+              "quote": "The SA-GNN augments edge message passing with directional bond-strain invariants and trains with Huber loss for 300 epochs.",
+              "page_number": null
+            },
+            {
+              "source_id": "S1",
+              "paragraph_id": "S1-P005",
+              "quote": "(i) dynamically stable phases with no imaginary phonon modes, (ii) biaxial strain magnitude within |ε| ≤ 2%, and (iii) temperatures restricted to 300 K",
+              "page_number": null
+            }
+          ]
+        },
+        "main_findings": {
+          "status": "reported",
+          "summary": "SA-GNN achieves 0.34 W m−1 K−1 test MAE (44.3% lower than the 0.61 W m−1 K−1 unstrained baseline) and 4.2 × 10^3 fold speedup over DFPT, but degrades sharply to 1.18 W m−1 K−1 MAE at ±4% strain.",
+          "verification_tier": "machine_verifiable",
+          "evidence": [
+            {
+              "source_id": "S1",
+              "paragraph_id": "S1-P006",
+              "quote": "SA-GNN lowers test MAE to 0.34 W m−1 K−1 compared with 0.61 W m−1 K−1 for an unstrained crystal graph baseline (44.3% error reduction).",
+              "page_number": null
+            },
+            {
+              "source_id": "S1",
+              "paragraph_id": "S1-P007",
+              "quote": "Out-of-distribution tests at ±4% strain reveal a sharp accuracy drop (MAE rises to 1.18 W m−1 K−1)",
+              "page_number": null
+            }
+          ]
+        },
+        "conclusions": {
+          "status": "reported",
+          "summary": "SA-GNN supports reliable room-temperature κL screening for dynamically stable strained layered chalcogenides within ±2% biaxial strain.",
+          "verification_tier": "human_review_required",
+          "review_reason": "External generalizability to non-chalcogenide crystal families or experimental synthesis conditions requires domain expert judgment.",
+          "evidence": [
+            {
+              "source_id": "S1",
+              "paragraph_id": "S1-P008",
+              "quote": "SA-GNN enables reliable room-temperature screening of strained layered chalcogenides inside the ±2% dynamically stable regime.",
+              "page_number": null
+            }
+          ]
+        },
+        "limitations_and_unreported": {
+          "status": "partially_reported",
+          "summary": "Electronic thermal conductivity is unreported, four-phonon scattering (>600 K) is omitted, references are DFT-only (no experiments), and Figure 1 pixels / Supplementary Table S1 per-family metrics are absent from the input bundle.",
+          "verification_tier": "human_review_required",
+          "review_reason": "Confirm per-family error variance in Supplementary Table S1 and visual parity outliers in Figure 1 once external artifacts are available.",
+          "evidence": [
+            {
+              "source_id": "S1",
+              "paragraph_id": "S1-P008",
+              "quote": "the study does not report electronic thermal conductivity contributions, omits four-phonon scattering relevant above 600 K, and relies on DFT-computed reference values rather than experimental measurements.",
+              "page_number": null
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "terminology_glossary": [
+    {
+      "canonical_term": "Strain-Aware Graph Neural Network",
+      "abbreviations": ["SA-GNN"],
+      "aliases": ["strain-aware GNN"],
+      "definition": "Crystal graph neural network augmenting edge message passing with directional bond-strain invariants.",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "paragraph_id": "S1-P001",
+          "quote": "Strain-Aware Graph Neural Network (SA-GNN)",
+          "page_number": null
+        }
+      ]
+    },
+    {
+      "canonical_term": "Lattice Thermal Conductivity",
+      "abbreviations": ["κL"],
+      "aliases": ["kappa_L"],
+      "definition": "Room-temperature lattice contribution to thermal conductivity targeted for thermoelectric screening.",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "paragraph_id": "S1-P001",
+          "quote": "room-temperature lattice thermal conductivity (κL)",
+          "page_number": null
+        }
+      ]
+    },
+    {
+      "canonical_term": "Mean Absolute Error",
+      "abbreviations": ["MAE"],
+      "aliases": [],
+      "definition": "Primary held-out prediction error metric reported in W m−1 K−1.",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "paragraph_id": "S1-P001",
+          "quote": "mean absolute error (MAE) of 0.34 W m−1 K−1",
+          "page_number": null
+        }
+      ]
+    }
+  ],
+  "knowledge_items": [
+    {
+      "item_id": "K001",
+      "source_id": "S1",
+      "item_type": "method",
+      "canonical_term": "SA-GNN",
+      "aliases": [],
+      "statement": "Augments crystal graph edge message passing with directional bond-strain invariants and trains for 300 epochs with Huber loss.",
+      "tags": ["gnn", "strain", "architecture"],
+      "verification_tier": "machine_verifiable",
+      "review_reason": null,
+      "evidence": [
+        {
+          "source_id": "S1",
+          "paragraph_id": "S1-P005",
+          "quote": "The SA-GNN augments edge message passing with directional bond-strain invariants and trains with Huber loss for 300 epochs.",
+          "page_number": null
+        }
+      ]
+    },
+    {
+      "item_id": "K002",
+      "source_id": "S1",
+      "item_type": "precondition",
+      "canonical_term": "SA-GNN Validity Envelope",
+      "aliases": ["predictive preconditions"],
+      "statement": "Accuracy gains hold only for dynamically stable phases (no imaginary phonon modes), |ε| ≤ 2% biaxial strain, and 300 K three-phonon-dominated transport.",
+      "tags": ["precondition", "strain-limit", "300k"],
+      "verification_tier": "machine_verifiable",
+      "review_reason": null,
+      "evidence": [
+        {
+          "source_id": "S1",
+          "paragraph_id": "S1-P005",
+          "quote": "(i) dynamically stable phases with no imaginary phonon modes, (ii) biaxial strain magnitude within |ε| ≤ 2%, and (iii) temperatures restricted to 300 K where three-phonon scattering dominates.",
+          "page_number": null
+        }
+      ]
+    },
+    {
+      "item_id": "K003",
+      "source_id": "S1",
+      "item_type": "finding",
+      "canonical_term": "MAE",
+      "aliases": ["test MAE"],
+      "statement": "On 248 composition-held-out structures, SA-GNN reaches 0.34 W m−1 K−1 MAE versus 0.61 W m−1 K−1 for the unstrained baseline (44.3% reduction), while ±4% OOD strain degrades MAE to 1.18 W m−1 K−1.",
+      "tags": ["benchmark", "mae", "ood"],
+      "verification_tier": "machine_verifiable",
+      "review_reason": null,
+      "evidence": [
+        {
+          "source_id": "S1",
+          "paragraph_id": "S1-P006",
+          "quote": "SA-GNN lowers test MAE to 0.34 W m−1 K−1 compared with 0.61 W m−1 K−1 for an unstrained crystal graph baseline (44.3% error reduction).",
+          "page_number": null
+        },
+        {
+          "source_id": "S1",
+          "paragraph_id": "S1-P007",
+          "quote": "Out-of-distribution tests at ±4% strain reveal a sharp accuracy drop (MAE rises to 1.18 W m−1 K−1)",
+          "page_number": null
+        }
+      ]
+    },
+    {
+      "item_id": "K004",
+      "source_id": "S1",
+      "item_type": "limitation",
+      "canonical_term": "Omitted Transport Physics and Missing Artifacts",
+      "aliases": ["unreported effects"],
+      "statement": "Electronic thermal conductivity is not reported, four-phonon scattering (>600 K) is omitted, and Figure 1 parity plot plus Supplementary Table S1 per-family metrics require manual inspection outside the text bundle.",
+      "tags": ["limitation", "missing-modality", "unreported"],
+      "verification_tier": "human_review_required",
+      "review_reason": "Inspect external Figure 1 parity outliers and Supplementary Table S1 per-family breakdowns before applying to specific compositions.",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "paragraph_id": "S1-P008",
+          "quote": "the study does not report electronic thermal conductivity contributions, omits four-phonon scattering relevant above 600 K",
+          "page_number": null
+        }
+      ]
+    }
+  ],
+  "unreported_and_uncertainties": [
+    {
+      "type": "unreported_detail",
+      "source_id": "S1",
+      "detail": "Electronic thermal conductivity contributions and experimental κL measurements are not reported in the manuscript."
+    }
+  ],
+  "extra_contract_fields": {}
+}

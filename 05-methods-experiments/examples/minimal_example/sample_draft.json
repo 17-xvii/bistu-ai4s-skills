@@ -1,0 +1,346 @@
+{
+  "language": "en",
+  "title": "[ILLUSTRATIVE EXAMPLE ONLY] Methods and Experiments",
+  "summary": "This section compiles the wet-lab catalyst preparation protocol and computational property-prediction pipeline from SynthCat-v1.2 artifacts. Parameter conflicts across code defaults, YAML config, CLI invocation, and runtime logs are preserved explicitly. Because train.log records only startup lines without completion evidence, training completion is unverified and flagged for author confirmation alongside missing seed and hardware metadata.",
+  "method_steps": [
+    {
+      "step_id": "S1",
+      "title": "Precursor Dissolution and pH Adjustment",
+      "input": "2.5 g precursor salt and 50 mL of 0.5 M HCl aqueous solution",
+      "operation": "Dissolve precursor salt in 0.5 M HCl and adjust solution to pH 7.2 using dilute NaOH under constant stirring",
+      "output": "Neutralized precursor solution ready for thermal reaction",
+      "criterion": "Target solution acidity reaches pH 7.2",
+      "source_ref": "wetlab_protocol.md:L4-L5"
+    },
+    {
+      "step_id": "S2",
+      "title": "Thermal Reaction and Powder Recovery",
+      "input": "pH-adjusted precursor solution from S1",
+      "operation": "Heat mixture at 80 °C for 30 min, then filter and dry catalyst powder prior to spectroscopic feature extraction",
+      "output": "Dried catalyst powder and extracted spectral features",
+      "criterion": "Reaction held at 80 °C for 30 min and powder dried before measurement",
+      "source_ref": "wetlab_protocol.md:L6-L7"
+    },
+    {
+      "step_id": "S3",
+      "title": "Spectral Preprocessing and Dataset Partitioning",
+      "input": "Raw spectra from 1200 SynthCat-v1.2 samples",
+      "operation": "Apply baseline correction and min-max normalization, then partition dataset 80/10/10 stratified by catalyst family",
+      "output": "Training, validation, and held-out test feature sets",
+      "criterion": "Stratified 80/10/10 split preserving catalyst family proportions",
+      "source_ref": "wetlab_protocol.md:L10; config.yaml:L3-L6"
+    },
+    {
+      "step_id": "S4",
+      "title": "Model Training Invocation and Checkpoint Selection",
+      "input": "Preprocessed training and validation splits with config.yaml and run.sh CLI overrides",
+      "operation": "Invoke train.py with AdamW (weight_decay=0.01), lr=3e-4, batch_size=128, configured for 50 epochs; select best checkpoint by validation MAE and evaluate on held-out test split",
+      "output": "Trained model checkpoint (unverified due to startup-only log)",
+      "criterion": "Lowest validation MAE (completion not verified in train.log)",
+      "source_ref": "run.sh:L4; train.py:L16; train.log:L1-L3"
+    }
+  ],
+  "experimental_setup": {
+    "training": "Configured to train via train.py invoked by run.sh using AdamW (weight_decay=0.01), lr=3e-4, effective batch_size=128, and epochs=50; however, train.log contains only startup lines and does not verify that training finished.",
+    "validation": "Best checkpoint selection is defined by validation MAE on the 10% validation subset (exact validation metrics not recorded in logs).",
+    "testing": "Final evaluation is designated on the held-out 10% test split using MAE against RF-Baseline-v1; test execution results are not present in train.log.",
+    "hardware": "not reported",
+    "software_env": "Python (argparse) and scikit-learn RandomForestRegressor referenced; exact versions not reported",
+    "random_seed": "not reported",
+    "repetitions": "not reported",
+    "execution_status": "Incomplete: train.log (L1-L3) records only startup initialization ('Starting training...') and effective parameter values; no epoch progress or completion signal was observed.",
+    "source_refs": ["train.py:L16", "config.yaml:L7-L14", "run.sh:L4", "train.log:L1-L3", "wetlab_protocol.md:L11"]
+  },
+  "parameters": [
+    {
+      "name": "batch_size",
+      "canonical_key": "batch_size",
+      "value": "128",
+      "unit": "",
+      "target_object": "mini-batch training loader",
+      "provenance_tier": "observed_log",
+      "source_ref": "train.log:L3",
+      "conflict_values": [
+        {"tier": "code_default", "value": "32", "unit": "", "source_ref": "train.py:L7"},
+        {"tier": "declared_config", "value": "64", "unit": "", "source_ref": "config.yaml:L8"},
+        {"tier": "invocation", "value": "128", "unit": "", "source_ref": "run.sh:L4"},
+        {"tier": "observed_log", "value": "128", "unit": "", "source_ref": "train.log:L3"}
+      ],
+      "notes": "Cross-source conflict CONF-001: code_default=32, declared_config=64, invocation/observed_log=128."
+    },
+    {
+      "name": "lr",
+      "canonical_key": "learning_rate",
+      "value": "3e-4",
+      "unit": "",
+      "target_object": "AdamW optimizer",
+      "provenance_tier": "observed_log",
+      "source_ref": "train.log:L3",
+      "conflict_values": [
+        {"tier": "code_default", "value": "1e-3", "unit": "", "source_ref": "train.py:L8"},
+        {"tier": "declared_config", "value": "3e-4", "unit": "", "source_ref": "config.yaml:L9"},
+        {"tier": "invocation", "value": "3e-4", "unit": "", "source_ref": "run.sh:L4"},
+        {"tier": "observed_log", "value": "3e-4", "unit": "", "source_ref": "train.log:L3"}
+      ],
+      "notes": "Cross-source conflict CONF-002: code_default=1e-3 overridden to 3e-4 by config, CLI, and log."
+    },
+    {
+      "name": "epochs",
+      "canonical_key": "epochs",
+      "value": "50",
+      "unit": "",
+      "target_object": "configured training schedule",
+      "provenance_tier": "observed_log",
+      "source_ref": "train.log:L3",
+      "conflict_values": [],
+      "notes": "Configured target is 50 epochs across all tiers, but actual completed epochs are unverified (startup-only log)."
+    },
+    {
+      "name": "optimizer",
+      "canonical_key": "optimizer",
+      "value": "AdamW",
+      "unit": "",
+      "target_object": "neural model optimization",
+      "provenance_tier": "observed_log",
+      "source_ref": "train.log:L3",
+      "conflict_values": [],
+      "notes": "Consistent across train.py:L10, config.yaml:L11, and train.log:L3."
+    },
+    {
+      "name": "weight_decay",
+      "canonical_key": "weight_decay",
+      "value": "0.01",
+      "unit": "",
+      "target_object": "AdamW L2 regularization",
+      "provenance_tier": "declared_config",
+      "source_ref": "config.yaml:L12",
+      "conflict_values": [],
+      "notes": "Matches train.py:L11."
+    },
+    {
+      "name": "precursor_mass",
+      "canonical_key": "mass",
+      "value": "2.5",
+      "unit": "g",
+      "target_object": "catalyst precursor salt",
+      "provenance_tier": "experiment_note",
+      "source_ref": "wetlab_protocol.md:L4",
+      "conflict_values": [],
+      "notes": "Wet-lab preparation input."
+    },
+    {
+      "name": "hcl_volume",
+      "canonical_key": "volume",
+      "value": "50",
+      "unit": "mL",
+      "target_object": "aqueous HCl solvent",
+      "provenance_tier": "experiment_note",
+      "source_ref": "wetlab_protocol.md:L4",
+      "conflict_values": [],
+      "notes": "Solvent volume for dissolution."
+    },
+    {
+      "name": "hcl_concentration",
+      "canonical_key": "concentration",
+      "value": "0.5",
+      "unit": "M",
+      "target_object": "aqueous HCl solvent",
+      "provenance_tier": "experiment_note",
+      "source_ref": "wetlab_protocol.md:L4",
+      "conflict_values": [],
+      "notes": "Molar concentration of HCl."
+    },
+    {
+      "name": "solution_ph",
+      "canonical_key": "ph",
+      "value": "7.2",
+      "unit": "pH",
+      "target_object": "neutralized precursor solution",
+      "provenance_tier": "experiment_note",
+      "source_ref": "wetlab_protocol.md:L5",
+      "conflict_values": [],
+      "notes": "Adjusted with dilute NaOH."
+    },
+    {
+      "name": "reaction_temperature",
+      "canonical_key": "reaction_temperature",
+      "value": "80",
+      "unit": "°C",
+      "target_object": "thermal catalyst synthesis",
+      "provenance_tier": "experiment_note",
+      "source_ref": "wetlab_protocol.md:L6",
+      "conflict_values": [],
+      "notes": "Reaction thermal setpoint."
+    },
+    {
+      "name": "reaction_time",
+      "canonical_key": "reaction_time",
+      "value": "30",
+      "unit": "min",
+      "target_object": "thermal catalyst synthesis",
+      "provenance_tier": "experiment_note",
+      "source_ref": "wetlab_protocol.md:L6",
+      "conflict_values": [],
+      "notes": "Reaction duration."
+    },
+    {
+      "name": "random_seed",
+      "canonical_key": "seed",
+      "value": "not reported",
+      "unit": "",
+      "target_object": "model RNG and stratified split",
+      "provenance_tier": "not_reported",
+      "source_ref": "not reported",
+      "conflict_values": [],
+      "notes": "Absent from all input files; routed to author confirmation checklist."
+    }
+  ],
+  "conflict_resolutions": [
+    {
+      "conflict_id": "CONF-001",
+      "canonical_key": "batch_size",
+      "conflicting_entries": [
+        {"tier": "code_default", "value": "32", "unit": "", "source_ref": "train.py:L7"},
+        {"tier": "declared_config", "value": "64", "unit": "", "source_ref": "config.yaml:L8"},
+        {"tier": "invocation", "value": "128", "unit": "", "source_ref": "run.sh:L4"},
+        {"tier": "observed_log", "value": "128", "unit": "", "source_ref": "train.log:L3"}
+      ],
+      "selected_value": "128",
+      "rationale": "CLI invocation (run.sh:L4) and runtime log (train.log:L3) both confirm effective batch_size=128 overriding config.yaml (64) and train.py default (32).",
+      "needs_author_confirmation": false
+    },
+    {
+      "conflict_id": "CONF-002",
+      "canonical_key": "learning_rate",
+      "conflicting_entries": [
+        {"tier": "code_default", "value": "1e-3", "unit": "", "source_ref": "train.py:L8"},
+        {"tier": "declared_config", "value": "3e-4", "unit": "", "source_ref": "config.yaml:L9"},
+        {"tier": "invocation", "value": "3e-4", "unit": "", "source_ref": "run.sh:L4"},
+        {"tier": "observed_log", "value": "3e-4", "unit": "", "source_ref": "train.log:L3"}
+      ],
+      "selected_value": "3e-4",
+      "rationale": "Config, invocation script, and runtime log consistently override train.py default 1e-3 with 3e-4.",
+      "needs_author_confirmation": false
+    }
+  ],
+  "datasets": [
+    {
+      "name": "SynthCat-v1.2",
+      "version": "v1.2",
+      "size": "1200 samples",
+      "preprocessing": "Baseline correction and min-max normalization of raw spectra prior to splitting",
+      "split_ratio": "80/10/10",
+      "split_method": "stratified_by_catalyst_family (random seed not reported)",
+      "subset_usage": "80% training, 10% validation (checkpoint selection by MAE), 10% held-out test evaluation",
+      "source_ref": "config.yaml:L3-L6; wetlab_protocol.md:L10; train.py:L16",
+      "missing_fields": ["random_seed", "data_download_url"]
+    }
+  ],
+  "baselines": [
+    {
+      "name": "RF-Baseline-v1",
+      "version": "v1 (scikit-learn RandomForestRegressor, default hyperparameters; package version not reported)",
+      "same_budget": "unverified",
+      "budget_notes": "Evaluated on the same SynthCat-v1.2 split, but hyperparameter search budget parity against the neural model is explicitly unverified.",
+      "metrics": "MAE",
+      "statistical_method": "not reported",
+      "repetitions": "not reported",
+      "source_ref": "config.yaml:L14-L15; wetlab_protocol.md:L11"
+    }
+  ],
+  "reproducibility_and_limitations": {
+    "reproducibility_checklist": [
+      {
+        "item": "Launch Command",
+        "value_or_status": "Provided",
+        "command_or_detail": "python train.py --config config.yaml --batch_size 128 --lr 3e-4 --epochs 50",
+        "source_ref": "run.sh:L4"
+      },
+      {
+        "item": "Code & Package Versions",
+        "value_or_status": "Partial (script present; git commit & library versions not reported)",
+        "command_or_detail": "train.py present, but exact Python/PyTorch/scikit-learn versions and commit hash require author confirmation",
+        "source_ref": "train.py:L1-L17; wetlab_protocol.md:L11"
+      },
+      {
+        "item": "Hardware & Random Seed",
+        "value_or_status": "not reported",
+        "command_or_detail": "No GPU/CPU specification or random seed reported in input files",
+        "source_ref": "not reported"
+      },
+      {
+        "item": "Completed Execution Evidence",
+        "value_or_status": "Incomplete (startup-only log)",
+        "command_or_detail": "train.log stops at line 3 after startup without epoch metrics or test evaluation output",
+        "source_ref": "train.log:L1-L3"
+      }
+    ],
+    "limitations": [
+      {
+        "id": "LIM-01",
+        "category": "generalization",
+        "failure_scenario": "Property predictions and synthesis reproducibility fail when applied to high-temperature sintering regimes or strongly concentrated/dilute acid syntheses outside the sampled protocol.",
+        "trigger_condition": "Reaction temperature >= 100 °C or HCl concentration outside 0.1-1.0 M",
+        "scope_boundary": "Validated only for SynthCat-v1.2 catalysts synthesized within 0.1-1.0 M HCl and temperatures below 100 °C",
+        "evidence_ref": "wetlab_protocol.md:L12"
+      },
+      {
+        "id": "LIM-02",
+        "category": "reproducibility",
+        "failure_scenario": "Reported neural-vs-baseline comparison and model convergence claims cannot be independently verified or reproduced bit-for-bit.",
+        "trigger_condition": "Missing completed execution log (train.log is startup-only), unreported random seed, unreported hardware, and unverified baseline tuning budget parity",
+        "scope_boundary": "Current artifacts verify configuration and startup invocation only, not final converged test performance",
+        "evidence_ref": "train.log:L1-L3; wetlab_protocol.md:L11"
+      }
+    ]
+  },
+  "author_confirmation_checklist": [
+    {
+      "id": "ACQ-001",
+      "topic": "Incomplete log: train.log",
+      "question": "Provide the completed training and test evaluation log for train.py (currently train.log only shows startup lines L1-L3).",
+      "reason": "Cannot verify whether 50 epochs finished or confirm final test MAE.",
+      "blocking_reproduction": true,
+      "related_refs": ["train.log:L1-L3"]
+    },
+    {
+      "id": "ACQ-002",
+      "topic": "Missing random seed and repetitions",
+      "question": "Confirm the random seed(s) used for stratified splitting and model initialization, and whether multiple repeat runs with statistical testing were executed.",
+      "reason": "Seed, repeat count, and statistical test method are absent from all source files.",
+      "blocking_reproduction": true,
+      "related_refs": ["not reported"]
+    },
+    {
+      "id": "ACQ-003",
+      "topic": "Hardware, software versions, and baseline budget parity",
+      "question": "Specify GPU/CPU hardware, Python/scikit-learn/deep-learning library versions, and whether RF-Baseline-v1 received equivalent hyperparameter tuning budget.",
+      "reason": "Required to establish fair comparison and reproducible compute environment.",
+      "blocking_reproduction": false,
+      "related_refs": ["wetlab_protocol.md:L11"]
+    }
+  ],
+  "material_gaps": [
+    "train.log is startup-only (incomplete_startup_only); no epoch progress or final test evaluation metrics are present.",
+    "Random seed, number of experimental repetitions, and statistical significance testing method are not reported.",
+    "Compute hardware and exact software package versions (Python, scikit-learn, DL framework) are not reported.",
+    "Hyperparameter tuning budget parity between the neural model and RF-Baseline-v1 is unverified."
+  ],
+  "prose_sections": {
+    "parameters": "Across the four provenance tiers, batch_size overrides progressed from 32 in train.py to 64 in config.yaml and 128 in run.sh and train.log, while learning_rate shifted from 1e-3 in train.py to 3e-4 across config.yaml, run.sh, and train.log. Although configured for 50 epochs, only startup logs were observed (0 epochs completed)."
+  },
+  "change_records": [
+    {
+      "section": "parameters",
+      "action": "preserved_cross_source_conflicts",
+      "rationale": "Retained all conflicting batch_size (32/64/128) and learning_rate (1e-3/3e-4) values across 4 tiers instead of silently flattening.",
+      "refs": ["train.py:L7-L8", "config.yaml:L8-L9", "run.sh:L4", "train.log:L3"]
+    },
+    {
+      "section": "experimental_setup",
+      "action": "flagged_incomplete_log",
+      "rationale": "Avoided claiming training completed because train.log only recorded startup lines.",
+      "refs": ["train.log:L1-L3"]
+    }
+  ]
+}

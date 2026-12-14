@@ -1,0 +1,54 @@
+{
+  "_comment": "[ILLUSTRATIVE EXAMPLE ONLY] Example draft.json matching examples/minimal_example/input/",
+  "case_id": "illustrative-example-01",
+  "target_style": "gbt7714-2015",
+  "marker_style": "bracket",
+  "compress_ranges": true,
+  "reference_section_heading": "## 参考文献",
+  "legacy_ref_map": {},
+  "manual_merges": [],
+  "edit_operations": [
+    {
+      "action": "insert_citation",
+      "anchor_text": "可将循环寿命提升 35%",
+      "position": "after",
+      "canonical_ids": ["zhang2022"],
+      "reason": "挂得对：为电池界面循环寿命提升 35% 的具体论断句补充真实来源 zhang2022。"
+    }
+  ],
+  "claim_citation_checks": [
+    {
+      "location": "line 5 (body)",
+      "claim_text": "近年来，机器学习势函数显著加速了多相催化活性位点的筛选。",
+      "cited_canonical_ids": ["zhang2024"],
+      "alignment_status": "supported",
+      "evidence_basis": "Matches zhang2024 abstract: benchmarks ML interatomic potentials for rapid active-site screening in heterogeneous catalysis."
+    },
+    {
+      "location": "line 5 (body)",
+      "claim_text": "图神经网络模型在跨材料体系的迁移预测中误差降低了 18%。",
+      "cited_canonical_ids": ["chen2024"],
+      "alignment_status": "supported",
+      "evidence_basis": "Matches chen2024 (merged published journal edition of chen2023preprint) abstract: multimodal graph networks achieve 18% error reduction."
+    },
+    {
+      "location": "line 5 (body)",
+      "claim_text": "早期密度泛函计算研究表明，表面吸附能线性标度关系会限制传统催化剂的活性上限。",
+      "cited_canonical_ids": ["li2021"],
+      "alignment_status": "supported",
+      "evidence_basis": "Matches li2021 abstract: DFT reveals adsorption energy linear scaling limits on metallic catalysts (missing DOI/pages flagged for manual review)."
+    },
+    {
+      "location": "line 7 (body) & line 9 (caption)",
+      "claim_text": "已有研究报道固态电解质界面相调控可将循环寿命提升 35%；图 1 基线电池界面数据来自该文。",
+      "cited_canonical_ids": ["zhang2022"],
+      "alignment_status": "supported",
+      "evidence_basis": "Matches zhang2022 abstract: solid electrolyte interphase engineering extends lithium battery cycle life by 35%; distinct from zhang2024 via do_not_merge guard."
+    }
+  ],
+  "manual_review_items": [
+    "Verify missing DOI and page range for li2021 (Computational Surface Science, 2021, Vol. 19) from publisher website."
+  ],
+  "uncertainty": [],
+  "summary": "[ILLUSTRATIVE EXAMPLE ONLY] Merged 2 duplicate pairs (preprint->journal for chen2024, manuscript ref->BibTeX for zhang2022), preserved do_not_merge guard between zhang2022 and zhang2024, inserted missing citation for the 35% cycle-life claim, renumbered 1..4 continuously across body and Figure 1 caption in GB/T 7714-2015, and isolated uncited wang2020."
+}

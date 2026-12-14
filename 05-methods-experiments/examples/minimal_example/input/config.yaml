@@ -1,0 +1,15 @@
+# [ILLUSTRATIVE EXAMPLE ONLY] Declared training configuration
+dataset:
+  name: SynthCat-v1.2
+  size: 1200 samples
+  split_ratio: 80/10/10
+  split_method: stratified_by_catalyst_family
+training:
+  batch_size: 64
+  lr: 3e-4
+  epochs: 50
+  optimizer: AdamW
+  weight_decay: 0.01
+evaluation:
+  metric: MAE
+  baseline: RF-Baseline-v1

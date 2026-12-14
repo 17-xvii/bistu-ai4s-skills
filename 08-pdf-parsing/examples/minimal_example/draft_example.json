@@ -1,0 +1,26 @@
+{
+  "_notice": "[ILLUSTRATIVE EXAMPLE ONLY] Example proofreading patch for draft.json.",
+  "case_id": "demo-reading-01-minimal",
+  "status_override": null,
+  "summary": "已完成 2 页双栏示例论文的结构化解析：正确按通栏+左右双栏排序，剥离 4 条重复页眉页脚，分离 1 条脚注，合并跨页 Table 1，完整保留公式 (1) 希腊字母与上下标及全部 page+bbox 定位。",
+  "metadata_overrides": {
+    "title": null,
+    "authors": null,
+    "affiliations": null,
+    "abstract": null,
+    "keywords": null
+  },
+  "block_edits": [],
+  "table_edits": [],
+  "equation_edits": [
+    {
+      "equation_id": "eq_1",
+      "latex": "\\alpha_i = \\beta^2 + \\Sigma_{j=1}^{N} \\lambda_j \\cdot x_j",
+      "equation_number": "(1)",
+      "reason": "补充结构化 LaTeX 对照表示（原文符号与数值完全保真）"
+    }
+  ],
+  "extra_fields": {},
+  "uncertainty_notes": [],
+  "change_records": []
+}

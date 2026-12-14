@@ -1,0 +1,135 @@
+{
+  "summary": "[ILLUSTRATIVE EXAMPLE ONLY] Decomposed paper_demo.md into 4 atomic Nanopublications: 3 direct quantitative findings (including one null finding at 60 °C) and 1 speculative mechanistic inference.",
+  "status_override": null,
+  "sources": [
+    {
+      "source_id": "S1",
+      "title": "[ILLUSTRATIVE EXAMPLE ONLY] Dual-Site Catalyst Coating Improves Solid-State Battery Cycling Stability",
+      "authors": ["Lin Wei", "Elena Rossi"],
+      "year": 2025,
+      "identifier": "doi:10.5555/illustrative.np.2025.001",
+      "version": "v1-preprint",
+      "license": null,
+      "venue": "Journal of Illustrative Electrochemistry"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "C001",
+      "statement": "A 5 nm LiNbO3-Al2O3 dual-site coating increases capacity retention of NMC811 solid-state cells from 64.2% to 88.7% under 1C cycling at 25 °C across 300 cycles.",
+      "subject": "5 nm LiNbO3-Al2O3 dual-site coating",
+      "predicate": "increases",
+      "object": "capacity retention of NMC811 solid-state cells (from 64.2% to 88.7%)",
+      "conditions": [
+        "1C cycling rate",
+        "25 °C",
+        "300 cycles",
+        "n = 6 cells per group",
+        "p < 0.001 vs uncoated controls"
+      ],
+      "evidence_level": "direct_evidence",
+      "confidence": "high",
+      "confidence_rationale": "Direct replicated electrochemical measurement (n = 6 cells/group) with statistical significance (p < 0.001).",
+      "inference_rationale": "",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "paragraph_id": "S1:P002",
+          "quote": "Under 1C cycling at 25 °C across 300 cycles (n = 6 cells per group), the 5 nm LiNbO3-Al2O3 dual-site coating increased capacity retention of NMC811 solid-state cells from 64.2% to 88.7% (p < 0.001)",
+          "page": null,
+          "figure_or_table_ref": "Table 1"
+        }
+      ],
+      "uncertainty_notes": ["Table 1 raw per-cell values are not included in the markdown excerpt."]
+    },
+    {
+      "claim_id": "C002",
+      "statement": "A 5 nm LiNbO3-Al2O3 dual-site coating reduces interfacial charge-transfer resistance of NMC811 solid-state cells by 41.5% relative to uncoated controls at 25 °C.",
+      "subject": "5 nm LiNbO3-Al2O3 dual-site coating",
+      "predicate": "reduces",
+      "object": "interfacial charge-transfer resistance (by 41.5% vs uncoated controls)",
+      "conditions": [
+        "1C cycling rate",
+        "25 °C",
+        "300 cycles",
+        "n = 6 cells per group"
+      ],
+      "evidence_level": "direct_evidence",
+      "confidence": "high",
+      "confidence_rationale": "Directly quantified comparative electrochemical result reported in Results with Table 1 reference.",
+      "inference_rationale": "",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "paragraph_id": "S1:P002",
+          "quote": "reduced interfacial charge-transfer resistance by 41.5% relative to uncoated controls (Table 1)",
+          "page": null,
+          "figure_or_table_ref": "Table 1"
+        }
+      ],
+      "uncertainty_notes": []
+    },
+    {
+      "claim_id": "C003",
+      "statement": "A 20 nm LiNbO3-Al2O3 coating has no statistically significant effect on NMC811 capacity retention at 60 °C under 1C cycling compared with uncoated cathodes.",
+      "subject": "20 nm LiNbO3-Al2O3 coating",
+      "predicate": "no_significant_effect_on",
+      "object": "NMC811 capacity retention (66.0% vs 64.8%)",
+      "conditions": [
+        "60 °C",
+        "1C cycling rate",
+        "p = 0.42 vs uncoated cathodes"
+      ],
+      "evidence_level": "direct_evidence",
+      "confidence": "high",
+      "confidence_rationale": "Direct controlled comparison explicitly reporting non-significance (p = 0.42).",
+      "inference_rationale": "",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "paragraph_id": "S1:P003",
+          "quote": "when tested at 60 °C under identical 1C cycling, a thicker 20 nm coating showed no statistically significant effect on capacity retention compared with uncoated cathodes (66.0% vs 64.8%, p = 0.42)",
+          "page": null,
+          "figure_or_table_ref": null
+        }
+      ],
+      "uncertainty_notes": []
+    },
+    {
+      "claim_id": "C004",
+      "statement": "Suppressed oxygen release at the cathode-electrolyte boundary may reduce transition-metal dissolution during prolonged high-voltage operation.",
+      "subject": "suppressed oxygen release at cathode-electrolyte boundary",
+      "predicate": "reduces",
+      "object": "transition-metal dissolution",
+      "conditions": [
+        "prolonged high-voltage operation",
+        "unverified mechanism pending in-situ gas analysis"
+      ],
+      "evidence_level": "indirect_inference",
+      "confidence": "low",
+      "confidence_rationale": "Explicitly framed as author speculation without direct in-situ gas measurements.",
+      "inference_rationale": "Authors propose suppressed oxygen release as a plausible mechanistic explanation in Discussion, while explicitly noting direct in-situ gas analysis remains to be tested.",
+      "evidence": [
+        {
+          "source_id": "S1",
+          "paragraph_id": "S1:P004",
+          "quote": "We speculate that suppressed oxygen release at the cathode-electrolyte boundary may reduce transition-metal dissolution during prolonged high-voltage operation, though direct in-situ gas analysis remains to be tested in future work.",
+          "page": null,
+          "figure_or_table_ref": null
+        }
+      ],
+      "uncertainty_notes": ["Mechanistic hypothesis only; no direct experimental proof in source."]
+    }
+  ],
+  "uncertainties": [
+    "License metadata is not specified in paper_demo.md.",
+    "Table 1 is referenced in Results but raw table rows are absent from the text excerpt."
+  ],
+  "limitations": [
+    "Input is a Markdown excerpt without PDF physical page numbers; page fields remain null."
+  ],
+  "human_takeover_points": [
+    "Verify full Table 1 numerical entries if the complete supplementary table becomes available."
+  ],
+  "extra_fields": {}
+}

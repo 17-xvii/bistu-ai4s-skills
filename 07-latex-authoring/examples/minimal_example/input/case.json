@@ -1,0 +1,19 @@
+{
+  "case_id": "illustrative-latex-001",
+  "title": "[ILLUSTRATIVE EXAMPLE ONLY] Repair Table Columns, Math Environment, and Cross-References",
+  "note": "[ILLUSTRATIVE EXAMPLE ONLY] Synthetic minimal example for interface demonstration.",
+  "output_contract": {
+    "required_fields": [
+      "case_id",
+      "status",
+      "summary",
+      "main_tex_path",
+      "deliverables",
+      "diagnostics",
+      "change_records",
+      "reproducibility",
+      "uncertainties"
+    ],
+    "status_enum": ["completed", "partial", "refused"]
+  }
+}

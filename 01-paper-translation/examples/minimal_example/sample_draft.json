@@ -1,0 +1,130 @@
+{
+  "case_id": "illustrative-paper-translation-001",
+  "note": "[ILLUSTRATIVE EXAMPLE ONLY] Sample verified draft aligned with sample_paper.md.",
+  "translation_direction": "en->zh",
+  "glossary": [
+    {
+      "term_id": "T001",
+      "source_term": "band gap",
+      "target_term": "带隙",
+      "abbreviation": "Eg",
+      "aliases": ["band gaps"],
+      "allowed_variants": [],
+      "forbidden_translations": ["能隙", "禁带宽度"],
+      "locked": true,
+      "keep_original": false,
+      "note": "预置锁定术语：标题、摘要、正文、图注、表注、结论统一译为带隙"
+    },
+    {
+      "term_id": "T002",
+      "source_term": "graph neural network",
+      "target_term": "图神经网络",
+      "abbreviation": "GNN",
+      "aliases": ["graph neural networks"],
+      "allowed_variants": [],
+      "forbidden_translations": ["图形神经网络"],
+      "locked": true,
+      "keep_original": false,
+      "note": "原文显式定义缩写 (GNN)，全称统一译为图神经网络"
+    },
+    {
+      "term_id": "T003",
+      "source_term": "density functional theory",
+      "target_term": "密度泛函理论",
+      "abbreviation": "DFT",
+      "aliases": [],
+      "allowed_variants": [],
+      "forbidden_translations": ["密度函数理论"],
+      "locked": true,
+      "keep_original": false,
+      "note": "原文显式定义缩写 (DFT)，统一译为密度泛函理论"
+    }
+  ],
+  "paragraphs": [
+    {
+      "paragraph_id": "P001",
+      "section": "Title",
+      "target_text": "用于钙钛矿氧化物带隙筛选的图神经网络加速方法",
+      "rationale": "标题严格采用锁定术语“图神经网络”与“带隙”。",
+      "status": "translated",
+      "needs_manual_review": false
+    },
+    {
+      "paragraph_id": "P002",
+      "section": "Abstract",
+      "target_text": "摘要",
+      "rationale": "标准论文章节标题。",
+      "status": "translated",
+      "needs_manual_review": false
+    },
+    {
+      "paragraph_id": "P003",
+      "section": "Abstract",
+      "target_text": "我们提出了一种基于密度泛函理论（DFT）计算数据训练的晶体图神经网络（GNN），用于预测钙钛矿氧化物的电子带隙 [1, 2]。在 300 K 下的 1,200 个基准晶体上，该 GNN 取得了 0.042 eV 的平均绝对误差，相比既有基线将误差降低了 18.5%（Chen et al., 2023）。",
+      "rationale": "首次出现全称时以括号保留 GNN/DFT 缩写，完整保留 1,200、300 K、0.042 eV、18.5% 与 [1, 2]、(Chen et al., 2023) 引用。",
+      "status": "translated",
+      "needs_manual_review": false
+    },
+    {
+      "paragraph_id": "P004",
+      "section": "1. Method and Formulation",
+      "target_text": "1. 方法与公式表述",
+      "rationale": "保留原文一级节号 1.。",
+      "status": "translated",
+      "needs_manual_review": false
+    },
+    {
+      "paragraph_id": "P005",
+      "section": "1. Method and Formulation",
+      "target_text": "如式 (1) 所示，电子带隙定义为 $E_g = E_{\\text{CBM}} - E_{\\text{VBM}}$，其中 $E_{\\text{CBM}}$ 与 $E_{\\text{VBM}}$ 分别表示导带底和价带顶。尽管更深层的消息传递可提升模型容量，但将层数增加到超过 6 层并未显著提升验证准确率（未达到 $p < 0.01$），这可能表明存在轻微的过平滑现象。",
+      "rationale": "原样保留三个 LaTeX 公式与式 (1) 编号；忠实保留让步关系“尽管”、强否定“并未显著提升/未达到”以及缓和语气“可能表明”。",
+      "status": "translated",
+      "needs_manual_review": false
+    },
+    {
+      "paragraph_id": "P006",
+      "section": "Figure 1 Caption",
+      "target_text": "图 1. 在 300 K 结构上 GNN 预测带隙与 DFT 参考值的对比散点图，能量收敛精度在 1.5 × 10^-3 eV 以内。",
+      "rationale": "图注统一使用锁定术语“带隙”，保留图 1 编号、300 K 与科学计数法 1.5 × 10^-3 eV。",
+      "status": "translated",
+      "needs_manual_review": false
+    },
+    {
+      "paragraph_id": "P007",
+      "section": "Table 1 Caption",
+      "target_text": "表 1. 仅在常压条件下评估的 DFT 训练模型带隙预测误差（单位：eV）对比。",
+      "rationale": "表注保留表 1 编号、锁定术语“带隙”与限定条件“仅在常压条件下”。",
+      "status": "translated",
+      "needs_manual_review": false
+    },
+    {
+      "paragraph_id": "P008",
+      "section": "2. Conclusion",
+      "target_text": "2. 结论",
+      "rationale": "保留原文一级节号 2.。",
+      "status": "translated",
+      "needs_manual_review": false
+    },
+    {
+      "paragraph_id": "P009",
+      "section": "2. Conclusion",
+      "target_text": "综上所述，所提出的图神经网络可靠地复现了图 1 和表 1 所示的 DFT 带隙变化趋势 [1, 2]；然而，在不经重新训练的情况下，该方法对无序合金的可迁移性尚未得到验证。",
+      "rationale": "结论中严格复用“图神经网络”和“带隙”，保留图 1、表 1、[1, 2]，并忠实传达转折“然而”与否定“不经重新训练/尚未”。",
+      "status": "translated",
+      "needs_manual_review": false
+    }
+  ],
+  "uncertainties": [
+    {
+      "paragraph_id": "P006",
+      "source_span": "Parity plot",
+      "candidate_translations": ["对比散点图", "奇偶校验图", "对角线一致性图"],
+      "chosen": "对比散点图",
+      "reason": "材料计算语境中 Parity plot 常指预测值-真实值对角线散点对比图，如期刊偏好可改为“一致性散点图”。",
+      "manual_review_needed": true
+    }
+  ],
+  "change_log": [
+    "v1 [ILLUSTRATIVE]: 锁定 T001-T003 并完成全 9 段逐段双语初译与依据标注"
+  ]
+}

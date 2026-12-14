@@ -1,0 +1,17 @@
+{
+  "case_id": "illustrative-example-methods-01",
+  "title": "[ILLUSTRATIVE EXAMPLE ONLY] Catalyst Property Prediction Methods & Experiments",
+  "output_contract": {
+    "required_fields": [
+      "case_id",
+      "status",
+      "methods_and_experiments_md",
+      "parameters",
+      "sources",
+      "detected_conflicts",
+      "author_confirmation_checklist",
+      "uncertainty"
+    ],
+    "status_enum": ["completed", "partial", "refused"]
+  }
+}

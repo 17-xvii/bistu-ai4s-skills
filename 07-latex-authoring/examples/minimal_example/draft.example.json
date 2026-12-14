@@ -1,0 +1,49 @@
+{
+  "case_id": "illustrative-latex-001",
+  "main_tex": "main.tex",
+  "summary": "[ILLUSTRATIVE EXAMPLE ONLY] 补全 booktabs 宏包、修正 equation 环境闭合与 eq:loss 引用，并将表格列规格扩展为 lccc 以匹配 4 列数据，所有数值与引用保持原文一致。",
+  "edited_files": {
+    "main.tex": "% [ILLUSTRATIVE EXAMPLE ONLY] Repaired LaTeX source\n\\documentclass[11pt]{article}\n\\usepackage{amsmath}\n\\usepackage{booktabs}\n\n\\title{Synthetic Benchmark Note on Spectral Regularization}\n\\author{Example Author}\n\\date{2026}\n\n\\begin{document}\n\\maketitle\n\n\\begin{abstract}\nWe present a minimal illustrative study on spectral regularization with accuracy $94.2\\%$~\\cite{smith2024spectral}.\n\\end{abstract}\n\n\\section{Method}\n\\label{sec:method}\nAs shown in Eq.~\\eqref{eq:loss}, the objective balances fit and smoothness:\n\\begin{equation}\n\\label{eq:loss}\n\\mathcal{L}(\\theta) = \\frac{1}{N} \\sum_{i=1}^{N} (y_i - \\hat{y}_i)^2 + \\lambda \\|\\theta\\|_2^2.\n\\end{equation}\n\n\\section{Results}\nTable~\\ref{tab:res} reports baseline and regularized accuracy.\n\\begin{table}[htbp]\n\\centering\n\\caption{Accuracy comparison on synthetic split.}\n\\label{tab:res}\n\\begin{tabular}{lccc}\n\\toprule\nModel & Acc (\\%) & F1 (\\%) & Note \\\\\n\\midrule\nBaseline & 91.5 & 90.8 & ref \\\\\nRegularized & 94.2 & 93.9 & best \\\\\n\\bottomrule\n\\end{tabular}\n\\end{table}\n\n\\bibliographystyle{plain}\n\\bibliography{refs}\n\\end{document}\n"
+  },
+  "change_records": [
+    {
+      "file": "main.tex",
+      "line": 4,
+      "category": "missing_package",
+      "before": "(missing booktabs)",
+      "after": "\\usepackage{booktabs}",
+      "reason": "正文使用 \\toprule/\\midrule/\\bottomrule 三线表命令，需加载 booktabs 宏包。",
+      "source_anchor": "task.md:5"
+    },
+    {
+      "file": "main.tex",
+      "line": 18,
+      "category": "undefined_ref",
+      "before": "\\eqref{eq:loss_typo}",
+      "after": "\\eqref{eq:loss}",
+      "reason": "将拼写错误的交叉引用键对齐到真实公式标签 eq:loss。",
+      "source_anchor": "main.tex:20"
+    },
+    {
+      "file": "main.tex",
+      "line": 22,
+      "category": "env_mismatch",
+      "before": "\\end{align}",
+      "after": "\\end{equation}",
+      "reason": "闭合第 19 行的 \\begin{equation} 环境，消除环境错配报错。",
+      "source_anchor": "main.tex:19"
+    },
+    {
+      "file": "main.tex",
+      "line": 30,
+      "category": "table_column_mismatch",
+      "before": "\\begin{tabular}{lcc}",
+      "after": "\\begin{tabular}{lccc}",
+      "reason": "表格实际有 4 列数据（Model/Acc/F1/Note），扩展列规格避免 Extra alignment tab 错误。",
+      "source_anchor": "main.tex:32-35"
+    }
+  ],
+  "source_anchors": ["task.md:1-7", "main.tex:1-42", "refs.bib:1-9"],
+  "uncertainties": [],
+  "manual_checks": ["若目标期刊要求双栏宽表，可在最终版按期刊 cls 核对表宽。"]
+}

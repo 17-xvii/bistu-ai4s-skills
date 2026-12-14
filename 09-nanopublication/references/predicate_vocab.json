@@ -1,0 +1,155 @@
+{
+  "version": "1.0.0",
+  "description": "Controlled scientific predicate vocabulary for Nanopublication assertions, mapped to RO/SIO/IAO/local URIs with polarity and conflict pairs.",
+  "predicates": {
+    "increases": {
+      "uri": "http://purl.obolibrary.org/obo/RO_0002213",
+      "label": "positively regulates / increases",
+      "category": "causal_directional",
+      "opposite": "decreases"
+    },
+    "decreases": {
+      "uri": "http://purl.obolibrary.org/obo/RO_0002212",
+      "label": "negatively regulates / decreases",
+      "category": "causal_directional",
+      "opposite": "increases"
+    },
+    "causes": {
+      "uri": "http://purl.obolibrary.org/obo/RO_0002410",
+      "label": "causally related to / causes",
+      "category": "causal",
+      "opposite": "no_significant_effect_on"
+    },
+    "inhibits": {
+      "uri": "http://purl.obolibrary.org/obo/RO_0002408",
+      "label": "directly negatively regulates / inhibits",
+      "category": "causal_directional",
+      "opposite": "activates"
+    },
+    "activates": {
+      "uri": "http://purl.obolibrary.org/obo/RO_0002406",
+      "label": "directly positively regulates / activates",
+      "category": "causal_directional",
+      "opposite": "inhibits"
+    },
+    "improves": {
+      "uri": "http://semanticscience.org/resource/SIO_000313",
+      "label": "improves performance or quality of",
+      "category": "comparative_effect",
+      "opposite": "degrades"
+    },
+    "degrades": {
+      "uri": "https://w3id.org/np/vocab/degrades",
+      "label": "degrades performance or quality of",
+      "category": "comparative_effect",
+      "opposite": "improves"
+    },
+    "outperforms": {
+      "uri": "https://w3id.org/np/vocab/outperforms",
+      "label": "achieves superior measured performance over",
+      "category": "comparative",
+      "opposite": "underperforms"
+    },
+    "underperforms": {
+      "uri": "https://w3id.org/np/vocab/underperforms",
+      "label": "achieves inferior measured performance relative to",
+      "category": "comparative",
+      "opposite": "outperforms"
+    },
+    "reduces": {
+      "uri": "https://w3id.org/np/vocab/reduces",
+      "label": "reduces magnitude, error, or risk of",
+      "category": "causal_directional",
+      "opposite": "increases"
+    },
+    "associated_with": {
+      "uri": "http://semanticscience.org/resource/SIO_001403",
+      "label": "is associated with",
+      "category": "associative",
+      "opposite": "no_significant_effect_on"
+    },
+    "correlates_with": {
+      "uri": "http://semanticscience.org/resource/SIO_000733",
+      "label": "statistically correlates with",
+      "category": "associative",
+      "opposite": "no_significant_effect_on"
+    },
+    "binds_to": {
+      "uri": "http://purl.obolibrary.org/obo/RO_0002436",
+      "label": "molecularly interacts or binds with",
+      "category": "interaction",
+      "opposite": null
+    },
+    "interacts_with": {
+      "uri": "http://purl.obolibrary.org/obo/RO_0002434",
+      "label": "interacts with",
+      "category": "interaction",
+      "opposite": null
+    },
+    "predicts": {
+      "uri": "http://semanticscience.org/resource/SIO_000630",
+      "label": "predicts or is predictive of",
+      "category": "predictive",
+      "opposite": null
+    },
+    "requires": {
+      "uri": "http://purl.obolibrary.org/obo/RO_0002502",
+      "label": "depends on or requires",
+      "category": "dependency",
+      "opposite": null
+    },
+    "measured_as": {
+      "uri": "http://semanticscience.org/resource/SIO_000216",
+      "label": "has quantitative measurement value",
+      "category": "measurement",
+      "opposite": null
+    },
+    "classified_as": {
+      "uri": "http://semanticscience.org/resource/SIO_000095",
+      "label": "is classified or categorized as",
+      "category": "classification",
+      "opposite": "differs_from"
+    },
+    "differs_from": {
+      "uri": "http://semanticscience.org/resource/SIO_000669",
+      "label": "significantly differs from",
+      "category": "comparative",
+      "opposite": "classified_as"
+    },
+    "no_significant_effect_on": {
+      "uri": "https://w3id.org/np/vocab/no_significant_effect_on",
+      "label": "exhibits no statistically significant effect on",
+      "category": "null_finding",
+      "opposite": "causes"
+    },
+    "supports": {
+      "uri": "http://purl.obolibrary.org/obo/IAO_0000136",
+      "label": "provides supporting evidence for",
+      "category": "epistemic",
+      "opposite": "contradicts"
+    },
+    "contradicts": {
+      "uri": "https://w3id.org/np/vocab/contradicts",
+      "label": "contradicts or refutes",
+      "category": "epistemic",
+      "opposite": "supports"
+    }
+  },
+  "evidence_levels": [
+    "direct_evidence",
+    "indirect_inference",
+    "conflicting_evidence",
+    "unsupported"
+  ],
+  "confidence_levels": [
+    "high",
+    "medium",
+    "low"
+  ],
+  "status_levels": [
+    "completed",
+    "partial",
+    "unable_to_determine",
+    "refused"
+  ]
+}

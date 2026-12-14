@@ -1,0 +1,41 @@
+% [ILLUSTRATIVE EXAMPLE ONLY] Synthetic bibliography for minimal workflow demonstration.
+
+@article{chen2022global,
+  author = {Chen, Lin and Zhao, Ming},
+  title = {Global Fourier Surrogates for Regular-Grid Thermal Flows},
+  journal = {Journal of Computational Surrogates (Illustrative)},
+  year = {2022},
+  doi = {10.0000/illustrative.2022.001},
+  abstract = {Proposes dense global Fourier neural operators on uniform Cartesian grids with fast single-step inference on data-center GPUs.},
+  limitations = {Requires uniform regular grids and dense spectral weights; memory exceeds 8 GB and conservation error grows under long rollouts.}
+}
+
+@inproceedings{patel2023meshgraph,
+  author = {Patel, Arjun and Kim, Sora},
+  title = {Multi-Scale Message Passing on Unstructured Fluid Meshes},
+  booktitle = {Proceedings of Illustrative SciML},
+  year = {2023},
+  doi = {10.0000/illustrative.2023.002},
+  abstract = {Applies local graph message passing directly on unstructured meshes without grid interpolation.},
+  limitations = {Deep message-passing stacks incur high latency (>25 ms/step) on edge hardware and lack explicit flux conservation constraints.}
+}
+
+@article{wang2023pinnsoft,
+  author = {Wang, Hao and Liu, Jia},
+  title = {Soft-Penalty Physics-Informed Neural Solvers for Coupled Heat Transfer},
+  journal = {Illustrative Physics Computing},
+  year = {2023},
+  doi = {10.0000/illustrative.2023.003},
+  abstract = {Incorporates PDE residual penalties into neural loss functions to improve physical consistency.},
+  limitations = {Soft loss weighting requires case-by-case retraining per boundary geometry and cannot guarantee strict discrete flux conservation at inference.}
+}
+
+@article{sato2024hybrid,
+  author = {Sato, Kenji and Alvarez, Elena},
+  title = {Hybrid Grid-Graph Neural Operators for Boundary-Aware PDEs},
+  journal = {Transactions on Illustrative Scientific AI},
+  year = {2024},
+  doi = {10.0000/illustrative.2024.004},
+  abstract = {Combines local graph encoding with global spectral convolutions to handle irregular boundaries while retaining long-range coupling.},
+  limitations = {Still relies on dense spectral blocks with heavy memory footprint and exhibits 7.4% flux conservation violation in long-horizon rollouts.}
+}

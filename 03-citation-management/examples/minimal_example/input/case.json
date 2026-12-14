@@ -1,0 +1,20 @@
+{
+  "case_id": "illustrative-example-01",
+  "note": "[ILLUSTRATIVE EXAMPLE ONLY] Synthetic toy input for interface demonstration.",
+  "output_contract": {
+    "required_fields": [
+      "case_id",
+      "status",
+      "summary",
+      "updated_manuscript",
+      "formatted_references",
+      "renumbering_map",
+      "deduplication",
+      "claim_citation_checks",
+      "sources",
+      "uncertainty",
+      "change_log"
+    ],
+    "status_enum": ["completed", "partial", "refused"]
+  }
+}

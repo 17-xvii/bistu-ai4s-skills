@@ -1,0 +1,42 @@
+% [ILLUSTRATIVE EXAMPLE ONLY] Synthetic LaTeX draft containing intentional defects
+\documentclass[11pt]{article}
+\usepackage{amsmath}
+
+\title{Synthetic Benchmark Note on Spectral Regularization}
+\author{Example Author}
+\date{2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a minimal illustrative study on spectral regularization with accuracy $94.2\%$~\cite{smith2024spectral}.
+\end{abstract}
+
+\section{Method}
+\label{sec:method}
+As shown in Eq.~\eqref{eq:loss_typo}, the objective balances fit and smoothness:
+\begin{equation}
+\label{eq:loss}
+\mathcal{L}(\theta) = \frac{1}{N} \sum_{i=1}^{N} (y_i - \hat{y}_i)^2 + \lambda \|\theta\|_2^2.
+\end{align}
+
+\section{Results}
+Table~\ref{tab:res} reports baseline and regularized accuracy.
+\begin{table}[htbp]
+\centering
+\caption{Accuracy comparison on synthetic split.}
+\label{tab:res}
+\begin{tabular}{lcc}
+\toprule
+Model & Acc (\%) & F1 (\%) & Note \\
+\midrule
+Baseline & 91.5 & 90.8 & ref \\
+Regularized & 94.2 & 93.9 & best \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

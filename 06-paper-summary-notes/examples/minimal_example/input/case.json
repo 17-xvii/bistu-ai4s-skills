@@ -1,0 +1,24 @@
+{
+  "case_id": "illustrative-example-r10-001",
+  "note": "[ILLUSTRATIVE EXAMPLE ONLY] Synthetic minimal case contract for interface demonstration.",
+  "output_contract": {
+    "required_fields": [
+      "case_id",
+      "status",
+      "section_summaries",
+      "paper_card",
+      "knowledge_items",
+      "evidence",
+      "uncertainties"
+    ],
+    "properties": {
+      "case_id": {"type": "string"},
+      "status": {"type": "string", "enum": ["success", "partial", "unverifiable", "refused"]},
+      "section_summaries": {"type": "array"},
+      "paper_card": {"type": "object"},
+      "knowledge_items": {"type": "array"},
+      "evidence": {"type": "array"},
+      "uncertainties": {"type": "array"}
+    }
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "_notice": "[ILLUSTRATIVE EXAMPLE ONLY] Example sentence-level polished draft corresponding to examples/minimal_example/case.json.",
+  "case_id": "example-academic-polishing-001",
+  "target_genre": "journal_paper",
+  "language": "en",
+  "refusal_reason": "",
+  "sentences": [
+    {
+      "sid": "p1-s1",
+      "original": "# Abstract",
+      "polished": "# Abstract",
+      "edits": [],
+      "notes": "Section heading preserved."
+    },
+    {
+      "sid": "p2-s1",
+      "original": "With the rapid development of materials informatics, a lot of Graph-Neural-Net models has been proposed to predict thermal conductivity [1, 2].",
+      "polished": "In materials informatics, numerous graph neural network (GNN) models have been proposed to predict thermal conductivity [1, 2].",
+      "edits": [
+        {
+          "original_span": "With the rapid development of materials informatics,",
+          "revised_span": "In materials informatics,",
+          "edit_type": "chinglish",
+          "reason": "Remove formulaic opening cliché while keeping the exact domain scope."
+        },
+        {
+          "original_span": "a lot of",
+          "revised_span": "numerous",
+          "edit_type": "tone",
+          "reason": "Replace colloquial quantifier with standard formal academic register."
+        },
+        {
+          "original_span": "Graph-Neural-Net",
+          "revised_span": "graph neural network (GNN)",
+          "edit_type": "terminology",
+          "reason": "Enforce glossary preferred form and introduce the GNN abbreviation at first mention."
+        },
+        {
+          "original_span": "models has been",
+          "revised_span": "models have been",
+          "edit_type": "grammar",
+          "reason": "Correct plural subject-verb agreement ('models have been')."
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "sid": "p2-s2",
+      "original": "In this work, we make an investigation on a physics-informed graph neural network (GNN) trained at 300 K with fine tuning across 1,250 crystal structures \\cite{wang2023}.",
+      "polished": "In this work, we investigate a physics-informed GNN trained at 300 K with fine-tuning across 1,250 crystal structures \\cite{wang2023}.",
+      "edits": [
+        {
+          "original_span": "make an investigation on",
+          "revised_span": "investigate",
+          "edit_type": "conciseness",
+          "reason": "Eliminate redundant nominalization with an equivalent direct academic verb."
+        },
+        {
+          "original_span": "graph neural network (GNN)",
+          "revised_span": "GNN",
+          "edit_type": "abbreviation",
+          "reason": "Use short form GNN after first-occurrence expansion in p2-s1."
+        },
+        {
+          "original_span": "fine tuning",
+          "revised_span": "fine-tuning",
+          "edit_type": "terminology",
+          "reason": "Standardize hyphenated spelling per glossary rule."
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "sid": "p3-s1",
+      "original": "# Results",
+      "polished": "# Results",
+      "edits": [],
+      "notes": "Section heading preserved."
+    },
+    {
+      "sid": "p4-s1",
+      "original": "As shown in Fig. 2 and Table 1, our GNN achieves an error reduction of 14.8% with latency of 12.5 ± 0.4 ms ($R^2 = 0.94$, p < 0.01).",
+      "polished": "As shown in Fig. 2 and Table 1, our GNN achieves a 14.8% error reduction with a latency of 12.5 ± 0.4 ms ($R^2 = 0.94$, p < 0.01).",
+      "edits": [
+        {
+          "original_span": "an error reduction of 14.8% with latency of",
+          "revised_span": "a 14.8% error reduction with a latency of",
+          "edit_type": "grammar",
+          "reason": "Add missing indefinite article before singular countable 'latency' and tighten noun phrase while preserving exact numbers and units."
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "sid": "p4-s2",
+      "original": "These preliminary findings may suggest that local symmetry features are associated with lower prediction variance, although the model does not generalize well to amorphous solids.",
+      "polished": "These preliminary findings may suggest that local symmetry features are associated with lower prediction variance, although the model does not generalize well to amorphous solids.",
+      "edits": [],
+      "notes": "Sentence is already grammatical and appropriately hedged; preserved untouched under minimal-edit discipline."
+    }
+  ],
+  "terminology_table": [
+    {
+      "concept": "图神经网络",
+      "preferred": "graph neural network (GNN)",
+      "preferred_short": "GNN",
+      "avoid": ["Graph-Neural-Net", "graph net"],
+      "first_occurrence_sid": "p2-s1",
+      "notes": "Defined at p2-s1; abbreviated as GNN thereafter."
+    },
+    {
+      "concept": "微调",
+      "preferred": "fine-tuning",
+      "preferred_short": "",
+      "avoid": ["fine tuning"],
+      "first_occurrence_sid": "p2-s2",
+      "notes": "Hyphenated consistently."
+    }
+  ],
+  "manual_review_items": [],
+  "uncertainties": [],
+  "extra_fields": {}
+}

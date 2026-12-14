@@ -1,0 +1,49 @@
+{
+  "_notice": "[ILLUSTRATIVE EXAMPLE ONLY] Indicative output structure; actual formal outputs are generated at runtime from platform inputs.",
+  "case_id": "demo-reading-01-minimal",
+  "status": "success",
+  "summary": "已完成 2 页双栏示例论文的结构化解析...",
+  "parsed_sections": [
+    {
+      "section_id": "sec_1",
+      "level": 1,
+      "number": "1",
+      "title": "Introduction",
+      "parent_id": null,
+      "page": 1,
+      "bbox": [54.0, 224.0, 292.0, 240.0]
+    },
+    {
+      "section_id": "sec_2",
+      "level": 2,
+      "number": "1.1",
+      "title": "Problem Formulation",
+      "parent_id": "sec_1",
+      "page": 1,
+      "bbox": [54.0, 352.0, 292.0, 368.0]
+    }
+  ],
+  "extracted_tables": [
+    {
+      "table_id": "tbl_1",
+      "caption": "Table 1. Benchmark accuracy across multi-column layouts.",
+      "pages": [1, 2],
+      "continuation_merged": true,
+      "bboxes": [
+        {"page": 1, "bbox": [318.0, 454.0, 558.0, 620.0]},
+        {"page": 2, "bbox": [54.0, 86.0, 558.0, 175.0]}
+      ]
+    }
+  ],
+  "equations": [
+    {
+      "equation_id": "eq_1",
+      "equation_number": "(1)",
+      "raw_text": "α_i = β^2 + Σ_{j=1}^{N} λ_j · x_j   (1)",
+      "latex": "\\alpha_i = \\beta^2 + \\Sigma_{j=1}^{N} \\lambda_j \\cdot x_j",
+      "page": 1,
+      "bbox": [54.0, 474.0, 292.0, 502.0]
+    }
+  ],
+  "uncertainty": []
+}

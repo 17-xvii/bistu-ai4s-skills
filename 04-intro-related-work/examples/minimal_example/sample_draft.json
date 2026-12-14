@@ -1,0 +1,133 @@
+{
+  "case_id": "illustrative-demo-intro-01",
+  "status": "completed",
+  "language": "zh",
+  "citation_style": "author_year",
+  "background": {
+    "prose": "工业热管理与紧凑式换热系统的闭环控制要求在毫秒级时间窗内预测瞬态热-流耦合偏微分方程（PDE）的演化场，而现场部署硬件往往受限于 4 GB 级嵌入式显存与非结构化几何边界。传统有限体积数值求解器虽能严格满足局部质量与通量守恒，但单步计算开销无法支撑实时在线推演；神经算子代理模型虽可将计算迁移至离线训练阶段，但在非规则网格适配、长时步能量漂移以及边缘端显存开销之间仍存在尖锐矛盾（Chen et al., 2022; Sato et al., 2024）。因此，如何在严格受限的边缘算力条件下同时保证非结构化几何适应性与长时推演的物理守恒，成为当前瞬态热-流代理建模亟待解决的核心瓶颈。",
+    "problem_context": "在 4GB 边缘显存与非结构化网格约束下，实现长时步物理守恒的瞬态热-流 PDE 实时代理求解。",
+    "technical_constraints": [
+      "非结构化几何边界，难以无损映射至规则笛卡尔网格",
+      "边缘端 4GB 显存与毫秒级单步推理延迟上限",
+      "120 步长时外推下的离散通量守恒要求"
+    ],
+    "cited_keys": ["chen2022global", "sato2024hybrid"]
+  },
+  "related_work": {
+    "comparison_dimensions": [
+      "几何网格假设",
+      "核心建模路线",
+      "推理延迟与显存开销",
+      "物理守恒机制与长时步局限"
+    ],
+    "groups": [
+      {
+        "group_id": "G1",
+        "name": "数据驱动谱算子与混合图-谱算子路线",
+        "comparison_focus": "在全局频域表征效率与非结构化几何适应性之间的取舍",
+        "paper_keys": ["chen2022global", "sato2024hybrid"],
+        "synthesis": "Chen et al. (2022) 采用规则笛卡尔网格上的密集全局傅里叶算子，在数据中心 GPU 上实现快速单步预测；相比之下，Sato et al. (2024) 通过局部图编码与全局谱卷积混合缓解了不规则边界适配难题，但两者均保留密集谱权重模块。",
+        "applicability_and_limits": "适用于高显存数据中心环境；然而密集频域权重导致显存占用高（超 8 GB），且缺乏显式离散通量约束，在长时外推下出现明显守恒漂移（Sato et al., 2024 报告达 7.4% 违规率）。"
+      },
+      {
+        "group_id": "G2",
+        "name": "非结构化局部图消息传递与软物理惩罚路线",
+        "comparison_focus": "在直接非结构网格处理、物理一致性与边缘实时推理速度之间的取舍",
+        "paper_keys": ["patel2023meshgraph", "wang2023pinnsoft"],
+        "synthesis": "不同于依赖规则网格插值的谱方法，Patel et al. (2023) 直接在非结构化流体网格上执行多尺度图消息传递；另一方面，Wang et al. (2023) 通过在损失函数中引入 PDE 残差软惩罚提升物理一致性，但在边界几何变化时需逐例重新训练。",
+        "applicability_and_limits": "局部图消息传递虽摆脱规则网格限制，但深层迭代在边缘硬件上延迟过高（>25 ms/步）且无显式通量守恒机制；软惩罚物理约束则无法在推理期严格保证离散通量守恒，泛化成本高。"
+      }
+    ],
+    "prose": "现有瞬态热-流代理建模研究主要围绕两条技术路线展开，二者在几何适应性、计算开销与物理守恒之间呈现明显取舍。\n\n第一条路线是数据驱动谱算子与混合图-谱算子路线。Chen et al. (2022) 提出的全局傅里叶算子在规则笛卡尔网格上能高效捕获长程热-流耦合，在数据中心 GPU 上具备较快单步速度；相比之下，Sato et al. (2024) 将局部图编码与全局谱卷积结合以处理非规则边界。然而，两类工作均依赖密集谱权重块，显存占用高（Chen et al., 2022 需超 8 GB 显存），且未引入显式离散通量守恒约束，导致长时步外推阶段守恒违规率上升（Sato et al., 2024 仍存在 7.4% 的通量守恒违规）。\n\n第二条路线是非结构化局部图消息传递与软物理惩罚路线。与要求均匀网格的纯谱方法不同，Patel et al. (2023) 直接在非结构化网格上实施多尺度消息传递，避免了网格插值误差，但其深层图消息传递在边缘设备上单步推理延迟超过 25 ms，且缺乏显式守恒机制。另一方面，Wang et al. (2023) 借助损失函数中的软 PDE 残差惩罚改善物理一致性，不过软惩罚机制既难以在推理阶段提供严格离散守恒保障，又在面对新边界几何时面临逐例重训瓶颈。"
+  },
+  "research_gap": {
+    "prose": "综合上述两条路线的比较可见，已有工作在“非结构化边缘低显存推理”与“长时外推严格通量守恒”之间尚未形成兼顾方案，由此引出两项明确的研究空白。",
+    "gaps": [
+      {
+        "id": "GAP-1",
+        "gap_statement": "现有方法缺乏在非结构化网格上兼顾显式离散通量守恒与跨几何前向推理的轻量物理约束机制。",
+        "derived_from_groups": ["G1", "G2"],
+        "supporting_citations": ["wang2023pinnsoft", "sato2024hybrid", "patel2023meshgraph"],
+        "evidence_summary": "Wang et al. (2023) 的软惩罚在推理期无法严格保证离散通量守恒且需按几何重训；Patel et al. (2023) 与 Sato et al. (2024) 均缺乏显式通量守恒投影，导致长时推演守恒违规达 7.4%。",
+        "how_our_work_addresses": "本文在频域低秩投影阶段嵌入基于有限体积通量散度的局部守恒投影层，直接作用于非结构化边界节点图并在前向推理阶段显式控制离散通量残差。",
+        "claim_type": "literature_derived"
+      },
+      {
+        "id": "GAP-2",
+        "gap_statement": "密集谱算子的高显存开销与深层图消息传递的高延迟，使现有代理模型难以满足 4GB 显存边缘设备的实时推演约束。",
+        "derived_from_groups": ["G1", "G2"],
+        "supporting_citations": ["chen2022global", "patel2023meshgraph", "sato2024hybrid"],
+        "evidence_summary": "Chen et al. (2022) 与 Sato et al. (2024) 的密集谱权重带来重显存负担（>8 GB），而 Patel et al. (2023) 的深层消息传递在边缘硬件上延迟高于 25 ms/步。",
+        "how_our_work_addresses": "本文设计自适应模态门控机制，将每层非零谱系数压缩至固定稀疏预算，在不牺牲非结构化建模精度的前提下显著压低边缘显存占用与单步延迟。",
+        "claim_type": "literature_derived"
+      }
+    ]
+  },
+  "contributions": [
+    {
+      "id": "C1",
+      "claim": "提出面向非结构化网格与边缘低显存场景的物理守恒稀疏谱图算子（PC-SSO），通过有限体积通量散度局部守恒投影层与自适应模态门控稀疏预算，在前向推理阶段显式约束离散通量残差。",
+      "addresses_gap_ids": ["GAP-1", "GAP-2"],
+      "claim_type": "evidence_backed",
+      "scope_boundary": "当前仅在二维中等雷诺数（Re <= 800）瞬态热-流问题中设计并验证，尚未扩展至三维强湍流或移动边界网格。",
+      "evidence_anchors": [
+        {
+          "source_id": "SELF-01",
+          "paragraph_id": "SELF-01:P001",
+          "verbatim_quote": "该架构在频域低秩投影阶段引入基于有限体积通量散度的局部守恒投影层，并采用自适应模态门控将每层非零谱系数压缩至固定稀疏预算。"
+        },
+        {
+          "source_id": "SELF-01",
+          "paragraph_id": "SELF-01:P002",
+          "verbatim_quote": "直接作用于非结构化边界节点图，并在前向推理阶段保持离散通量残差显式受控"
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "claim": "在 2D-Unstruct-ThermoFlow 120 步长时外推基准（Table 1）上，将相对 L2 误差降至 3.8%（较混合网格神经算子基线降低 1.9%），并将通量质量守恒违规率由 7.4% 压缩至 0.6%。",
+      "addresses_gap_ids": ["GAP-1"],
+      "claim_type": "evidence_backed",
+      "scope_boundary": "限于二维 2D-Unstruct-ThermoFlow 120 步外推基准，不含三维强湍流算例。",
+      "evidence_anchors": [
+        {
+          "source_id": "SELF-01",
+          "paragraph_id": "SELF-01:P003",
+          "verbatim_quote": "PC-SSO 将相对 L2 误差降低至 3.8%，相比强基线混合网格神经算子降低了 1.9% 的误差，同时将通量质量守恒违规率由 7.4% 压缩至 0.6%。"
+        }
+      ]
+    },
+    {
+      "id": "C3",
+      "claim": "在 4GB 显存 Jetson Orin Nano 边缘 GPU（FP16 推理，Figure 2）上实现 4.2 ms 单步推理延迟与 1.35 GB 峰值显存占用，相比密集全局傅里叶算子达成 3.1x 吞吐加速。",
+      "addresses_gap_ids": ["GAP-2"],
+      "claim_type": "evidence_backed",
+      "scope_boundary": "基于 Jetson Orin Nano（4GB，FP16）实测，其他嵌入式架构需单独评估。",
+      "evidence_anchors": [
+        {
+          "source_id": "SELF-01",
+          "paragraph_id": "SELF-01:P004",
+          "verbatim_quote": "PC-SSO 的单步推理延迟为 4.2 ms，显存峰值占用为 1.35 GB，相比密集全局傅里叶算子实现了 3.1x 的吞吐加速。"
+        }
+      ]
+    }
+  ],
+  "author_judgments": [
+    {
+      "statement": "将现有热-流神经代理文献归纳为“密集谱/混合图-谱”与“局部图消息传递/软物理惩罚”两条主线，反映了几何适应性与显式守恒之间的核心工程权衡。",
+      "rationale": "基于输入文献库 4 篇代表性工作的实验条件与局限综合提炼，供作者按目标期刊结构习惯确认。"
+    }
+  ],
+  "uncertainty": [
+    "示例输入文献库仅包含 4 篇示意文献，未涵盖三维湍流及移动边界领域的最新进展；正式论文投稿前应确认文献覆盖范围。"
+  ],
+  "human_confirmation_items": [
+    "请确认目标期刊是否要求纯作者-年份格式（移除附录中的 [@key] 核验标记）或转为顺序编码格式。",
+    "请确认二维 Re <= 800 的适用范围界定是否与论文结论章节保持一致。"
+  ],
+  "change_records": [
+    {
+      "note": "Initial structured illustrative draft with 2 grouped related-work lines, 2 literature-derived gaps, and 3 verbatim-anchored contributions."
+    }
+  ]
+}
